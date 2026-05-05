@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+:root {
+  --os-bg: #fdf6e3;
+  /* Fallback if background image fails */
+  --window-bg: #fafafa;
+  --window-border: #2a2a2a;
+  --window-title-bg: #f4acb7;
+  /* Pastel pink */
+  --window-title-text: #2a2a2a;
+  --text-main: #2a2a2a;
+  --text-muted: #6b705c;
+
+  --taskbar-bg: #fae16c;
+  /* Stronger yellow */
+  --taskbar-border: #d4a373;
+
+  --pastel-blue: #9bf6ff;
+  --pastel-yellow: #fdffb6;
+  --pastel-green: #caffbf;
+  --pastel-pink: #f4acb7;
+
+  font-family: 'Space Mono', monospace;
+  font-size: 16px;
+  line-height: 1.5;
+
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body,
+html {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  color: var(--text-main);
+}
+
+body {
+  background-color: var(--os-bg);
+}
+
+.desktop-wallpaper {
+  /* Attempt to load the user's background image */
+  background-image: url('/background.png');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  /* Pixel art rendering */
+  image-rendering: pixelated;
+}
+
+/* Scrollbar styles for retro feel */
+::-webkit-scrollbar {
+  width: 16px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--window-bg);
+  border-left: 2px solid var(--window-border);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--pastel-blue);
+  border: 2px solid var(--window-border);
+}
+
+/* Selection */
+::selection {
+  background: var(--pastel-pink);
+  color: #fff;
+}
