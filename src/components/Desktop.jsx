@@ -11,7 +11,7 @@ const APPS = [
   { id: 'contact', label: 'contact', icon: Mail, color: '#fff' },
 ];
 
-export default function Desktop({ openWindows, openWindow, closeWindow, minimizeWindow, focusedWindowId, setFocusedWindowId }) {
+export default function Desktop({ openWindows, openWindow, closeWindow, minimizeWindow, minimizeAll, focusedWindowId, setFocusedWindowId }) {
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
 
   useEffect(() => {
@@ -20,39 +20,53 @@ export default function Desktop({ openWindows, openWindow, closeWindow, minimize
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  const handleDesktopClick = (e) => {
+    // When clicking anywhere directly on desktop wallpaper
+    if (minimizeAll) {
+      minimizeAll();
+    }
+  };
+
   return (
-    <div className="desktop-wallpaper" style={{
-      flex: 1,
-      position: 'relative',
-      padding: '24px',
-      display: 'flex',
-      flexDirection: 'column',
-      gap: '24px',
-      alignItems: 'flex-start',
-      overflowX: 'hidden',
-      overflowY: isMobile ? 'auto' : 'hidden' /* Enables scrolling on mobile */
-    }}>
+    <div 
+      className="desktop-wallpaper" 
+      onClick={handleDesktopClick}
+      style={{
+        flex: 1,
+        position: 'relative',
+        padding: '24px',
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '24px',
+        alignItems: 'flex-start',
+        overflowX: 'hidden',
+        overflowY: isMobile ? 'auto' : 'hidden' /* Enables scrolling on mobile */
+      }}
+    >
       {/* Newspaper News Section */}
-      <div style={{
-        position: isMobile ? 'relative' : 'absolute', /* Joins the normal document flow on mobile */
-        order: isMobile ? 2 : 'unset', /* Pushes it below the icons in the flex column */
-        alignSelf: isMobile ? 'center' : 'auto',
-        marginTop: isMobile ? '24px' : '0',
-        top: isMobile ? 'auto' : '40px',
-        right: isMobile ? 'auto' : '40px',
-        width: isMobile ? '90%' : '320px',
-        height: 'auto', /* Always let content dictate height so text never overlaps */
-        minHeight: isMobile ? 'auto' : '600px', /* Desktop keeps minimum tall height */
-        maxWidth: isMobile ? '400px' : '80%',
-        backgroundColor: '#f4f1ea', /* Vintage newsprint color */
-        color: '#111',
-        padding: '16px', /* Reverted padding, spacing handled by flow now */
-        boxShadow: '3px 4px 12px rgba(0,0,0,0.6)',
-        transform: 'rotate(2deg)',
-        fontFamily: '"Times New Roman", Times, serif',
-        zIndex: 5,
-        border: '1px solid #ccc'
-      }}>
+      <div 
+        onClick={(e) => e.stopPropagation()}
+        style={{
+          position: isMobile ? 'relative' : 'absolute', /* Joins the normal document flow on mobile */
+          order: isMobile ? 2 : 'unset', /* Pushes it below the icons in the flex column */
+          alignSelf: isMobile ? 'center' : 'auto',
+          marginTop: isMobile ? '24px' : '0',
+          top: isMobile ? 'auto' : '40px',
+          right: isMobile ? 'auto' : '40px',
+          width: isMobile ? '90%' : '320px',
+          height: 'auto', /* Always let content dictate height so text never overlaps */
+          minHeight: isMobile ? 'auto' : '600px', /* Desktop keeps minimum tall height */
+          maxWidth: isMobile ? '400px' : '80%',
+          backgroundColor: '#f4f1ea', /* Vintage newsprint color */
+          color: '#111',
+          padding: '16px', /* Reverted padding, spacing handled by flow now */
+          boxShadow: '3px 4px 12px rgba(0,0,0,0.6)',
+          transform: 'rotate(2deg)',
+          fontFamily: '"Times New Roman", Times, serif',
+          zIndex: 5,
+          border: '1px solid #ccc'
+        }}
+      >
         {/* Header Image */}
         <img
           src="/daily_bugle.png"
@@ -142,13 +156,22 @@ export default function Desktop({ openWindows, openWindow, closeWindow, minimize
       </div>
 
       {/* Desktop Icons */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '24px', position: 'relative', zIndex: 10 }}>
+      <div 
+        onClick={(e) => e.stopPropagation()} 
+        style={{ display: 'flex', flexDirection: 'column', gap: '24px', position: 'relative', zIndex: 10 }}
+      >
         {APPS.map(app => (
           <Icon
             key={app.id}
             app={app}
-            onDoubleClick={() => !isMobile && openWindow(app.id)}
-            onClick={() => isMobile && openWindow(app.id)}
+            onDoubleClick={(e) => {
+              if (e) e.stopPropagation();
+              openWindow(app.id);
+            }}
+            onClick={(e) => {
+              if (e) e.stopPropagation();
+              openWindow(app.id);
+            }}
           />
         ))}
       </div>

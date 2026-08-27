@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Terminal, Folder, FileText, Share2, Mail, FileBadge } from 'lucide-react';
 
 const icons = {
@@ -9,8 +9,34 @@ const icons = {
   'contact': <Mail size={18} />
 };
 
-export default function Taskbar({ openWindows, focusedWindowId, openWindow }) {
+export default function Taskbar({ openWindows, focusedWindowId, openWindow, toggleWindow }) {
   const [isStartOpen, setIsStartOpen] = useState(false);
+  const startMenuRef = useRef(null);
+
+  // Close start menu when clicking outside
+  useEffect(() => {
+    const handleOutsideClick = (e) => {
+      if (startMenuRef.current && !startMenuRef.current.contains(e.target)) {
+        setIsStartOpen(false);
+      }
+    };
+    if (isStartOpen) {
+      document.addEventListener('mousedown', handleOutsideClick);
+      document.addEventListener('touchstart', handleOutsideClick);
+    }
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+      document.removeEventListener('touchstart', handleOutsideClick);
+    };
+  }, [isStartOpen]);
+
+  const handleTaskbarItemClick = (appId) => {
+    if (toggleWindow) {
+      toggleWindow(appId);
+    } else {
+      openWindow(appId);
+    }
+  };
 
   return (
     <div style={{
@@ -24,7 +50,7 @@ export default function Taskbar({ openWindows, focusedWindowId, openWindow }) {
       zIndex: 10000
     }}>
 
-      <div style={{ position: 'relative' }}>
+      <div ref={startMenuRef} style={{ position: 'relative' }}>
         <div
           onClick={() => setIsStartOpen(!isStartOpen)}
           style={{
@@ -98,7 +124,7 @@ export default function Taskbar({ openWindows, focusedWindowId, openWindow }) {
       {openWindows.map(w => (
         <div
           key={w.id}
-          onClick={() => openWindow(w.id)}
+          onClick={() => handleTaskbarItemClick(w.id)}
           style={{
             display: 'flex',
             alignItems: 'center',

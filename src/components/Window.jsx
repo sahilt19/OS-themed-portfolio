@@ -61,14 +61,20 @@ export default function Window({ windowData, isFocused, onFocus, onClose, onMini
 
   if (isMobile) {
     return (
-      <div style={{
-        position: 'absolute',
-        top: 0, left: 0, right: 0, bottom: 0,
-        backgroundColor: 'var(--window-bg)',
-        zIndex: isFocused ? 100 : 10,
-        display: 'flex',
-        flexDirection: 'column'
-      }} onClick={onFocus}>
+      <div 
+        style={{
+          position: 'absolute',
+          top: 0, left: 0, right: 0, bottom: 0,
+          backgroundColor: 'var(--window-bg)',
+          zIndex: isFocused ? 100 : 10,
+          display: 'flex',
+          flexDirection: 'column'
+        }} 
+        onClick={(e) => {
+          e.stopPropagation();
+          onFocus();
+        }}
+      >
         <div style={titleBarStyle}>
           <span style={{ fontWeight: 'bold' }}>{windowData.id}</span>
           <div style={{ display: 'flex', gap: '4px' }}>
@@ -94,18 +100,25 @@ export default function Window({ windowData, isFocused, onFocus, onClose, onMini
       minHeight={200}
       bounds="parent"
       dragHandleClassName="window-drag-handle"
-      onMouseDown={onFocus}
+      onMouseDown={(e) => {
+        e.stopPropagation();
+        onFocus();
+      }}
       style={{ zIndex: isFocused ? 100 : 10 }}
     >
-      <div style={{
-        width: '100%',
-        height: '100%',
-        backgroundColor: 'var(--window-bg)',
-        border: '2px solid var(--window-border)',
-        boxShadow: '4px 4px 0px rgba(0,0,0,0.2)',
-        display: 'flex',
-        flexDirection: 'column'
-      }}>
+      <div 
+        onClick={(e) => e.stopPropagation()}
+        onMouseDown={(e) => e.stopPropagation()}
+        style={{
+          width: '100%',
+          height: '100%',
+          backgroundColor: 'var(--window-bg)',
+          border: '2px solid var(--window-border)',
+          boxShadow: '4px 4px 0px rgba(0,0,0,0.2)',
+          display: 'flex',
+          flexDirection: 'column'
+        }}
+      >
         <div className="window-drag-handle" style={titleBarStyle}>
           <span style={{ fontWeight: 'bold' }}>{windowData.id}</span>
           <div style={{ display: 'flex', gap: '4px' }}>
