@@ -2,7 +2,7 @@ import React from 'react';
 import { Folder } from 'lucide-react';
 
 const projects = [
-  { name: 'Hestia', url: 'https://github.com/Yatha04/AL' },
+  { name: 'Hestia', url: 'https://al-companion.vercel.app/' },
   { name: 'Grassroots', url: 'https://github.com/sahilt19/Grasroots' },
   { name: 'StreetSmart', url: 'https://github.com/sahilt19/PaveTheWay' },
   { name: 'Skilluminati', url: 'https://github.com/sahilt19/Skilluminati' },
