@@ -20,10 +20,10 @@ export default function HomeContent() {
       <p>
         I'd be lying if I said my life's big singular goal is to write efficient, reusable, lightweight code. That's not me.
         However, a big part of what I study and do what I do has got to do with my pursuit of inner peace.
-        For me, inner peace comes from knowing that there's a chance I can contribute to make this world a
+        For me, inner peace comes from knowing that there's a chance I can contribute in making this world a
         tad bit bearable than it is.
         <br />
-        To acheive that goal, I partake in a load of opportunities and involve myself in as many little things I possibly can,
+        To achieve that goal, I partake in a load of opportunities and involve myself in as many small/big things I possibly can,
         hoping that one day it all adds up. Because, it only makes sense looking backwards, right? :)
       </p>
 
