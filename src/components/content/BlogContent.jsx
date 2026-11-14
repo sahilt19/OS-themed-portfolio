@@ -1,14 +1,11 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { FileText } from 'lucide-react';
+import { postsMeta } from '../../blog/postsMeta';
 
-// Add posts here, newest first. Each paragraph in `body` is a string or JSX.
-const posts = [
-  {
-    slug: 'do-hard-things',
-    title: 'Do hard things',
-    date: '13th Nov, 2026',
-    shortDate: '13th Nov, 2026',
-    body: [
+// Post bodies by slug. Title, date and share description live in src/blog/postsMeta.js.
+// Each paragraph in a body is a string or JSX.
+const bodies = {
+  'do-hard-things': [
       <>
         I’ve been reading <i>The Facebook Effect</i> by David Kirkpatrick, and I can’t help but be amazed by the grit these guys had. Yahoo offered $1B for a 2-year-old college site run by college kids. At the time, MySpace was bigger, had more features, and was doing better in general. Facebook wasn’t profitable yet. Zuckerberg turned the Yahoo offer down regardless. With its infinite fuck ups and questionable work culture, as of writing this, Meta is worth $1.6T.
       </>,
@@ -21,9 +18,10 @@ const posts = [
         <a href="https://saath.tech/" target="_blank" rel="noopener noreferrer">saath.tech</a>{' '}
         More to follow.
       </>
-    ]
-  }
-];
+  ]
+};
+
+const posts = postsMeta.map(m => ({ ...m, body: bodies[m.slug] || [] }));
 
 // Retro (late-90s / early-2000s weblog) look for an opened post.
 const retro = {
@@ -91,13 +89,21 @@ const retro = {
 };
 
 function RetroPost({ post, onBack }) {
+  const [copied, setCopied] = useState(false);
+  const copyLink = () => {
+    navigator.clipboard?.writeText(`${window.location.origin}/blog/${post.slug}`)
+      .then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500); })
+      .catch(() => {});
+  };
+
   return (
     <div className="retro-blog" style={retro.page}>
       <style>{`.retro-blog a { color: #0000ee; } .retro-blog a:visited { color: #551a8b; }`}</style>
       <div style={retro.column}>
         <div style={retro.banner} />
-        <div style={retro.nav}>
+        <div style={{ ...retro.nav, display: 'flex', justifyContent: 'space-between' }}>
           <button onClick={onBack} style={retro.navLink}>&lt;&lt; Back to all entries</button>
+          <button onClick={copyLink} style={retro.navLink}>{copied ? 'Link copied!' : 'Copy link'}</button>
         </div>
         <div style={retro.body}>
           <div style={retro.date}>{post.date}</div>
@@ -142,22 +148,52 @@ function EntryRow({ post, onOpen }) {
         <div style={{ fontWeight: 'bold', fontSize: '1.15em' }}>{post.title}</div>
         <div style={{ color: 'var(--text-muted)', fontSize: '0.85em' }}>{post.slug}.txt</div>
       </div>
-      <div style={{ color: 'var(--text-muted)', fontSize: '0.9em', flexShrink: 0 }}>{post.shortDate}</div>
+      <div style={{ color: 'var(--text-muted)', fontSize: '0.9em', flexShrink: 0 }}>{post.date}</div>
     </button>
   );
 }
 
-export default function BlogContent() {
-  const [openIndex, setOpenIndex] = useState(null);
+// Each post lives at /blog/<slug>, so it can be shared as a link.
+function slugFromUrl() {
+  const m = window.location.pathname.match(/^\/blog\/([^/]+)\/?$/);
+  return m ? decodeURIComponent(m[1]) : null;
+}
 
-  if (openIndex !== null) {
-    return <RetroPost post={posts[openIndex]} onBack={() => setOpenIndex(null)} />;
+export default function BlogContent() {
+  const [slug, setSlug] = useState(slugFromUrl);
+  const post = posts.find(p => p.slug === slug);
+
+  // Browser back/forward between the list and a post.
+  useEffect(() => {
+    const onPop = () => setSlug(slugFromUrl());
+    window.addEventListener('popstate', onPop);
+    return () => window.removeEventListener('popstate', onPop);
+  }, []);
+
+  useEffect(() => {
+    if (!post) return;
+    const previous = document.title;
+    document.title = `${post.title} | Sahil Thakare`;
+    return () => { document.title = previous; };
+  }, [post]);
+
+  const openPost = (s) => {
+    window.history.pushState(null, '', `/blog/${s}`);
+    setSlug(s);
+  };
+  const backToList = () => {
+    window.history.pushState(null, '', '/#blog');
+    setSlug(null);
+  };
+
+  if (post) {
+    return <RetroPost post={post} onBack={backToList} />;
   }
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', maxWidth: '720px' }}>
-      {posts.map((p, i) => (
-        <EntryRow key={p.slug} post={p} onOpen={() => setOpenIndex(i)} />
+      {posts.map(p => (
+        <EntryRow key={p.slug} post={p} onOpen={() => openPost(p.slug)} />
       ))}
     </div>
   );

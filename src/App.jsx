@@ -5,14 +5,22 @@ import './App.css';
 
 const VALID_APPS = ['home.md', 'projects', 'experience', 'socials', 'blog'];
 
+// Which window the URL points at: "#projects" style hashes, or a blog post path like "/blog/do-hard-things".
+function currentApp() {
+  const hash = window.location.hash.replace(/^#/, '');
+  if (VALID_APPS.includes(hash)) return hash;
+  if (/^\/blog\/[^/]+\/?$/.test(window.location.pathname)) return 'blog';
+  return '';
+}
+
 function App() {
   const [openWindows, setOpenWindows] = useState([]);
   const [focusedWindowId, setFocusedWindowId] = useState(null);
 
   // Sync state from URL hash (e.g. browser back/forward buttons)
   const syncFromHash = useCallback(() => {
-    const hash = window.location.hash.replace(/^#/, '');
-    if (hash && VALID_APPS.includes(hash)) {
+    const hash = currentApp();
+    if (hash) {
       setOpenWindows(prev => {
         if (!prev.find(w => w.id === hash)) {
           return [...prev, { id: hash, minimized: false }];
@@ -29,7 +37,7 @@ function App() {
 
   // Listen to popstate for back / forward navigation
   useEffect(() => {
-    if (window.location.hash) {
+    if (currentApp()) {
       syncFromHash();
     }
 
@@ -55,8 +63,8 @@ function App() {
     setFocusedWindowId(appId);
 
     // Push new history state if different
-    if (window.location.hash !== `#${appId}`) {
-      window.history.pushState({ appId }, '', `#${appId}`);
+    if (currentApp() !== appId) {
+      window.history.pushState({ appId }, '', `/#${appId}`);
     }
   };
 
@@ -65,8 +73,8 @@ function App() {
     if (focusedWindowId === appId) {
       setFocusedWindowId(null);
     }
-    if (window.location.hash === `#${appId}`) {
-      window.history.pushState(null, '', window.location.pathname + window.location.search);
+    if (currentApp() === appId) {
+      window.history.pushState(null, '', '/');
     }
   };
 
@@ -75,8 +83,8 @@ function App() {
     if (focusedWindowId === appId) {
       setFocusedWindowId(null);
     }
-    if (window.location.hash === `#${appId}`) {
-      window.history.pushState(null, '', window.location.pathname + window.location.search);
+    if (currentApp() === appId) {
+      window.history.pushState(null, '', '/');
     }
   };
 
@@ -87,8 +95,8 @@ function App() {
       return prev.map(w => ({ ...w, minimized: true }));
     });
     setFocusedWindowId(null);
-    if (window.location.hash) {
-      window.history.pushState(null, '', window.location.pathname + window.location.search);
+    if (currentApp()) {
+      window.history.pushState(null, '', '/');
     }
   };
 
