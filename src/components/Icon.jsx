@@ -33,7 +33,7 @@ export default function Icon({ app, onDoubleClick, onClick }) {
         alignItems: 'center',
         boxShadow: '2px 2px 0px rgba(0,0,0,0.2)'
       }}>
-        <IconComponent size={24} color="var(--window-border)" />
+        <IconComponent size={app.iconSize || 24} color="var(--window-border)" />
       </div>
       <span style={{ 
         color: '#fff', 

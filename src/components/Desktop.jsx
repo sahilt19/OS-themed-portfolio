@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Icon from './Icon';
 import Window from './Window';
+import BlogIcon from './BlogIcon';
 import { FileText, Folder, Terminal, Share2, Mail } from 'lucide-react';
 
 const APPS = [
@@ -8,6 +9,7 @@ const APPS = [
   { id: 'projects', label: 'projects', icon: Folder, color: 'var(--pastel-blue)' },
   { id: 'experience', label: 'experience', icon: Terminal, color: 'var(--pastel-green)' },
   { id: 'socials', label: 'socials', icon: Share2, color: 'var(--pastel-pink)' },
+  { id: 'blog', label: 'blog', icon: BlogIcon, iconSize: 36, color: 'var(--pastel-purple)' },
   { id: 'contact', label: 'contact', icon: Mail, color: '#fff' },
 ];
 

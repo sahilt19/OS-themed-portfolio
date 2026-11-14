@@ -1,11 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Terminal, Folder, FileText, Share2, Mail, FileBadge } from 'lucide-react';
+import BlogIcon from './BlogIcon';
 
 const icons = {
   'home.md': <FileText size={18} />,
   'projects': <Folder size={18} />,
   'experience': <Terminal size={18} />,
   'socials': <Share2 size={18} />,
+  'blog': <BlogIcon size={22} />,
   'contact': <Mail size={18} />
 };
 

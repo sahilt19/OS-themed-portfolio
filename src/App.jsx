@@ -3,7 +3,7 @@ import Desktop from './components/Desktop';
 import Taskbar from './components/Taskbar';
 import './App.css';
 
-const VALID_APPS = ['home.md', 'projects', 'experience', 'socials'];
+const VALID_APPS = ['home.md', 'projects', 'experience', 'socials', 'blog'];
 
 function App() {
   const [openWindows, setOpenWindows] = useState([]);
