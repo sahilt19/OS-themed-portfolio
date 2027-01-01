@@ -1,11 +1,12 @@
 import React from 'react';
+import posthog from 'posthog-js';
 
 export default function ExperienceContent() {
   return (
     <div style={{ padding: '12px', backgroundColor: '#000', color: '#0f0', minHeight: '100%', fontFamily: 'monospace', lineHeight: '1.4' }}>
       <p>{'>'} Loading experience logs...</p>
       <br />
-      <p>{'>'} <u>06/2026 - 08/2026</u>: AI/SDE Intern at <a href="https://www.flamel.ai/" target="_blank" rel="noopener noreferrer" style={{ color: 'lightblue' }}>flamel.ai</a></p>
+      <p>{'>'} <u>06/2026 - 08/2026</u>: AI/SDE Intern at <a href="https://www.flamel.ai/" onClick={() => posthog.capture('outbound_link_clicked', { link_name: 'flamel_ai', location: 'experience' })} target="_blank" rel="noopener noreferrer" style={{ color: 'lightblue' }}>flamel.ai</a></p>
       <div style={{ paddingLeft: '20px', marginTop: '6px', marginBottom: '12px', color: '#bbfebb' }}>
         <p style={{ marginBottom: '6px' }}>
           • Architected a multi-platform playbook and social-ad deployment engine that coordinated organic and paid ads on Meta, Google, and OpenAI ChatGPT across 200+ locations; added workspace budget controls, draft auto-saving, rate limiting, and automated notifications, enabling marketers to launch and manage campaigns from a single system.

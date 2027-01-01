@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import posthog from 'posthog-js';
 import { FileText } from 'lucide-react';
 import { postsMeta } from '../../blog/postsMeta';
 
@@ -15,7 +16,7 @@ const bodies = {
       'I figured this could be a nice way to keep myself in check. My biggest fear in life is to look back in time and think, “If I had pushed just a little harder…”. I graduate in < 6 months, and I’ve gotta be more honest with myself and come to terms with what lies ahead. Genuine happiness comes from persevering to the end of the tunnel, seeing your effort come to life, building yourself up in the process. Do hard things.',
       <>
         A glimpse into what my friend and I are working on:{' '}
-        <a href="https://saath.tech/" target="_blank" rel="noopener noreferrer">saath.tech</a>{' '}
+        <a href="https://saath.tech/" onClick={() => posthog.capture('outbound_link_clicked', { link_name: 'saath', location: 'blog_post' })} target="_blank" rel="noopener noreferrer">saath.tech</a>{' '}
         More to follow.
       </>
   ]
@@ -92,8 +93,14 @@ function RetroPost({ post, onBack }) {
   const [copied, setCopied] = useState(false);
   const copyLink = () => {
     navigator.clipboard?.writeText(`${window.location.origin}/blog/${post.slug}`)
-      .then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500); })
-      .catch(() => {});
+      .then(() => {
+        posthog.capture('blog_post_link_copied', { post_slug: post.slug });
+        setCopied(true);
+        setTimeout(() => setCopied(false), 1500);
+      })
+      .catch((error) => {
+        posthog.logger.warn('blog post link copy failed', { post_slug: post.slug, error_name: error?.name });
+      });
   };
 
   return (
@@ -178,6 +185,7 @@ export default function BlogContent() {
   }, [post]);
 
   const openPost = (s) => {
+    posthog.capture('blog_post_opened', { post_slug: s });
     window.history.pushState(null, '', `/blog/${s}`);
     setSlug(s);
   };

@@ -1,4 +1,5 @@
 import React from 'react';
+import posthog from 'posthog-js';
 import { Folder } from 'lucide-react';
 
 const projects = [
@@ -16,6 +17,7 @@ export default function ProjectsContent() {
         <a
           key={i}
           href={p.url}
+          onClick={() => posthog.capture('project_link_clicked', { project_name: p.name })}
           target="_blank"
           rel="noopener noreferrer"
           style={{

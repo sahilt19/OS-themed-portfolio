@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import posthog from 'posthog-js';
 import Icon from './Icon';
 import Window from './Window';
 import BlogIcon from './BlogIcon';
@@ -109,10 +110,10 @@ export default function Desktop({ openWindows, openWindow, closeWindow, minimize
         {/* Article Body */}
         <div style={{ fontSize: '0.95em', lineHeight: '1.35', textAlign: 'justify' }}>
           <p style={{ margin: '0 0 8px 0' }}>
-            Serving as an Associate VC at <a href="https://www.bearcatventures.org/" target="_blank" rel="noopener noreferrer" style={{ color: '#111', fontWeight: 'bold' }}>Bearcat Ventures</a>, a $1M student-led evergreen fund, continues to drive innovation.
+            Serving as an Associate VC at <a href="https://www.bearcatventures.org/" onClick={() => posthog.capture('outbound_link_clicked', { link_name: 'bearcat_ventures', location: 'newspaper' })} target="_blank" rel="noopener noreferrer" style={{ color: '#111', fontWeight: 'bold' }}>Bearcat Ventures</a>, a $1M student-led evergreen fund, continues to drive innovation.
           </p>
           <p style={{ margin: 0 }}>
-            In other news, development of a highly anticipated Computer Vision Pilot is officially underway with the <a href="https://www.cincinnati-oh.gov/manager/opda/" target="_blank" rel="noopener noreferrer" style={{ color: '#111', fontWeight: 'bold' }}>OPDA</a>, City of Cincinnati, promising new leaps for local tech.
+            In other news, development of a highly anticipated Computer Vision Pilot is officially underway with the <a href="https://www.cincinnati-oh.gov/manager/opda/" onClick={() => posthog.capture('outbound_link_clicked', { link_name: 'opda', location: 'newspaper' })} target="_blank" rel="noopener noreferrer" style={{ color: '#111', fontWeight: 'bold' }}>OPDA</a>, City of Cincinnati, promising new leaps for local tech.
           </p>
         </div>
 
@@ -172,6 +173,8 @@ export default function Desktop({ openWindows, openWindow, closeWindow, minimize
             }}
             onClick={(e) => {
               if (e) e.stopPropagation();
+              // e.detail > 1 is the second click of a double-click
+              if (app.id === 'contact' && e.detail <= 1) posthog.capture('contact_clicked');
               openWindow(app.id);
             }}
           />

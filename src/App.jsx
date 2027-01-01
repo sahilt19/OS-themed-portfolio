@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import posthog from 'posthog-js';
 import Desktop from './components/Desktop';
 import Taskbar from './components/Taskbar';
 import './App.css';
@@ -38,6 +39,7 @@ function App() {
   // Listen to popstate for back / forward navigation
   useEffect(() => {
     if (currentApp()) {
+      posthog.logger.info('app loaded from deep link', { window_id: currentApp() });
       syncFromHash();
     }
 
@@ -53,6 +55,12 @@ function App() {
     if (appId === 'contact') {
       window.location.href = 'mailto:thakarsg@mail.uc.edu';
       return;
+    }
+    // Skip repeat clicks on an already visible window (icons fire on click and double-click)
+    const existing = openWindows.find(w => w.id === appId);
+    if (!existing || existing.minimized) {
+      posthog.capture('window_opened', { window_id: appId, restored: Boolean(existing) });
+      posthog.logger.info('window opened', { window_id: appId, restored: Boolean(existing) });
     }
     setOpenWindows(prev => {
       if (!prev.find(w => w.id === appId)) {
