@@ -12,5 +12,11 @@ export const postsMeta = [
     title: 'Do hard things',
     date: '13th Nov, 2026',
     description: 'I’ve been reading The Facebook Effect by David Kirkpatrick, and I can’t help but be amazed by the grit these guys had.'
+  },
+  {
+    slug: 'even-if-it-wont-work-try-anyway',
+    title: 'Even if it won’t work, try anyway',
+    date: '1st Jan, 2027',
+    description: 'On trying, dealing with losing, and graduation'
   }
 ];

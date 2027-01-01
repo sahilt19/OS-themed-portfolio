@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import Desktop from './components/Desktop';
 import Taskbar from './components/Taskbar';
+import { track } from './analytics';
 import './App.css';
 
 const VALID_APPS = ['home.md', 'projects', 'experience', 'socials', 'blog'];
@@ -49,8 +50,14 @@ function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, [syncFromHash]);
 
+  // Windows use #hash URLs, which don't count as pageviews, so record them separately.
+  useEffect(() => {
+    if (focusedWindowId) track('app_viewed', { app: focusedWindowId });
+  }, [focusedWindowId]);
+
   const openWindow = (appId) => {
     if (appId === 'contact') {
+      track('contact_clicked');
       window.location.href = 'mailto:thakarsg@mail.uc.edu';
       return;
     }

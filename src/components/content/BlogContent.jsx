@@ -6,18 +6,51 @@ import { postsMeta } from '../../blog/postsMeta';
 // Each paragraph in a body is a string or JSX.
 const bodies = {
   'do-hard-things': [
-      <>
-        I’ve been reading <i>The Facebook Effect</i> by David Kirkpatrick, and I can’t help but be amazed by the grit these guys had. Yahoo offered $1B for a 2-year-old college site run by college kids. At the time, MySpace was bigger, had more features, and was doing better in general. Facebook wasn’t profitable yet. Zuckerberg turned the Yahoo offer down regardless. With its infinite fuck ups and questionable work culture, as of writing this, Meta is worth $1.6T.
-      </>,
-      'We’re desensitized to these numbers and acquisition offers in the AI age, but TheFacebook was one of a kind during its time. I find myself asking what defining character brings about that kind of clarity and confidence, and I think it’s the active choice to do hard things over a long period of time. The tension between being and becoming.',
-      'I’ve romanticized doing hard things. I imagined that once I declared it, the rest would happen on its own. It didn’t. I’ve chickened out and taken the easy way more times than I’d like, none of which I’m proud of. I aim to be better. The next best time to do it is now.',
-      'I keep a personal journal, which I swore to maintain as a yearly capsule on my birthday every year. I’ve been doing that for 6 years now, and looking at myself grow has given me some confidence that I could take a stab at writing my thoughts out publicly now and then, too.',
-      'I figured this could be a nice way to keep myself in check. My biggest fear in life is to look back in time and think, “If I had pushed just a little harder…”. I graduate in < 6 months, and I’ve gotta be more honest with myself and come to terms with what lies ahead. Genuine happiness comes from persevering to the end of the tunnel, seeing your effort come to life, building yourself up in the process. Do hard things.',
-      <>
-        A glimpse into what my friend and I are working on:{' '}
-        <a href="https://saath.tech/" target="_blank" rel="noopener noreferrer">saath.tech</a>{' '}
-        More to follow.
-      </>
+    <>
+      I’ve been reading <i>The Facebook Effect</i> by David Kirkpatrick, and I can’t help but be amazed by the grit these guys had. Yahoo offered $1B for a 2-year-old college site run by college kids. At the time, MySpace was bigger, had more features, and was doing better in general. Facebook wasn’t profitable yet. Zuckerberg turned the Yahoo offer down regardless. With its infinite fuck ups and questionable work culture, as of writing this, Meta is worth $1.6T.
+    </>,
+    'We’re desensitized to these numbers and acquisition offers in the AI age, but TheFacebook was one of a kind during its time. I find myself asking what defining character brings about that kind of clarity and confidence, and I think it’s the active choice to do hard things over a long period of time. The tension between being and becoming.',
+    'I’ve romanticized doing hard things. I imagined that once I declared it, the rest would happen on its own. It didn’t. I’ve chickened out and taken the easy way more times than I’d like, none of which I’m proud of. I aim to be better. The next best time to do it is now.',
+    'I keep a personal journal, which I swore to maintain as a yearly capsule on my birthday every year. I’ve been doing that for 6 years now, and looking at myself grow has given me some confidence that I could take a stab at writing my thoughts out publicly now and then, too.',
+    'I figured this could be a nice way to keep myself in check. My biggest fear in life is to look back in time and think, “If I had pushed just a little harder…”. I graduate in < 6 months, and I’ve gotta be more honest with myself and come to terms with what lies ahead. Genuine happiness comes from persevering to the end of the tunnel, seeing your effort come to life, building yourself up in the process. Do hard things.',
+    <>
+      A glimpse into what my friend and I are working on:{' '}
+      <a href="https://saath.tech/" target="_blank" rel="noopener noreferrer">saath.tech</a>{' '}
+      More to follow.
+    </>
+  ],
+  'even-if-it-wont-work-try-anyway': [
+    <>
+      I watched this chess documentary <a href="https://www.youtube.com/show/VLPLYEDOYu2XrNo?sbp=KgtEcTdReklLd0poTUAB" target="_blank" rel="noopener noreferrer">“Candidates”</a> , and Pragg’s coach's words stayed with me. Talking about Pragg’s mature outlook as a sportsman on winning and losing, he says one should not look at Winning and losing as good or bad. They’re like vanilla and chocolate. Just 2 different flavors of experience, and one has an opportunity to learn from both.
+    </>,
+    <>
+      <a href="https://ratings.fide.com/profile/25059530" target="_blank" rel="noopener noreferrer">Rameshbabu Praggnandhaa's</a> FIDE rating is 2751, a World rank 10, and a National rank 1. He is 21 y/o. His coach might have a point.
+    </>,
+    <>
+      While I was looking back at this year, I thought of the countless times I spent long hours micro - analysing the losses when things didn’t go my way, when I should have instead never called them “losses” in the first place, but rather jotted down what didn’t work, then moved on from them.
+    </>,
+    <>
+      2026 was a year of opportunities for me. I recognised errors from the past, built new relationships, worked on new projects, competed with smart folks, and got to work with cool people.
+      I also lost some of those relationships, had ideas that went unrecognised, realised how far I still am from what I thought was possible, and made variations of my past errors.I grew a lot, and I’m more technically, logically, and emotionally equipped now than I was a year ago, but it came at a cost of putting myself through hell, and I could’ve chosen a better path.A path where I took these experiences as just that…experiences. Instead of projecting them as results of my inabilities.Things just happen, and you learn to tweak some parameters and try again!
+    </>,
+    <>
+      Something I’m proud of is the number of people I met that I hold in high regard. People who think on a wavelength more mature than mine, yet are incredibly humble and willing to help. A little side note for me here is to be this person for someone else whenever I can.
+    </>,
+    <>
+      I graduate in four months. I turn 23 in three. I am no longer going to be the youngest kid in the room. There’s a weird feeling of nervous excitement. It’s weird because it kinda scares me more than it excites me. It’s weird because I don’t see myself there yet. Weird because I only just learned there's a word for being in this in-between: <a href="https://en.wikipedia.org/wiki/Liminality" target="_blank" rel="noopener noreferrer">liminality</a>. All my friends and classmates are going to change in some way or other: some are going to go work for the biggest companies, some are going to work for the newest most exciting startups, some are going to tackle the most challenging problems in science or politics, some will focus on raising a family, someone will open the most creative cat cafe, and some are going to continue figuring it out. All of that is okay and normal, and for a lot of them things won’t go the way they’ve planned, as I sure as hell know mine won’t. But that’s the way we’ve designed this world for ourselves, and it’s going to force you to change. In one way or another, we learn to grow.
+    </>,
+    <>
+      Poke life and see what pops out the other side. Flirt with it. Even if it won’t work out, try anyway, for trying is all we have.
+    </>,
+    <>
+      A few updates:
+    </>,
+    <>
+      <a href="https://saath.tech/" target="_blank" rel="noopener noreferrer">Saath</a> won UC’s Startup weekend this fall.I’m not sure if we end making commercial value out of it, but at the very least I want to make it a fully operational device for myself and for people around me.Planning to add some insight into what I learn along the way in the next one.
+    </>,
+    <>
+      <a href="https://street-smart.org/" target="_blank" rel="noopener noreferrer">StreetSmart</a>’s first pilot with the city is scheduled for next week, and we’re hard at work to produce the best product possible.We’re looking to talk to people who can help us navigate this space, so please reach out!
+    </>
   ]
 };
 
@@ -93,7 +126,7 @@ function RetroPost({ post, onBack }) {
   const copyLink = () => {
     navigator.clipboard?.writeText(`${window.location.origin}/blog/${post.slug}`)
       .then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500); })
-      .catch(() => {});
+      .catch(() => { });
   };
 
   return (
