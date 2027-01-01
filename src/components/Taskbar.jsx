@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import posthog from 'posthog-js';
 import { Terminal, Folder, FileText, Share2, Mail, FileBadge } from 'lucide-react';
 import BlogIcon from './BlogIcon';
 
@@ -90,7 +91,10 @@ export default function Taskbar({ openWindows, focusedWindowId, openWindow, togg
               href="/resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              onClick={() => setIsStartOpen(false)}
+              onClick={() => {
+                posthog.capture('resume_opened', { location: 'start_menu' });
+                setIsStartOpen(false);
+              }}
               style={{
                 display: 'flex',
                 alignItems: 'center',

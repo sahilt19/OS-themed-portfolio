@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import posthog from 'posthog-js';
 
 export default function SocialsContent() {
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
@@ -29,13 +30,13 @@ export default function SocialsContent() {
         marginTop: isMobile ? '0' : '40px',
         textAlign: isMobile ? 'center' : 'left'
       }}>
-        <a href="https://x.com/SahilTh03752955" target="_blank" rel="noreferrer" style={{ color: 'var(--text-main)', textDecoration: 'underline' }}>
+        <a href="https://x.com/SahilTh03752955" onClick={() => posthog.capture('social_link_clicked', { platform: 'x' })} target="_blank" rel="noreferrer" style={{ color: 'var(--text-main)', textDecoration: 'underline' }}>
           X (Twitter)
         </a>
-        <a href="https://github.com/sahilt19" target="_blank" rel="noreferrer" style={{ color: 'var(--text-main)', textDecoration: 'underline' }}>
+        <a href="https://github.com/sahilt19" onClick={() => posthog.capture('social_link_clicked', { platform: 'github' })} target="_blank" rel="noreferrer" style={{ color: 'var(--text-main)', textDecoration: 'underline' }}>
           GitHub
         </a>
-        <a href="https://www.linkedin.com/in/sahil-thakare-" target="_blank" rel="noreferrer" style={{ color: 'var(--text-main)', textDecoration: 'underline' }}>
+        <a href="https://www.linkedin.com/in/sahil-thakare-" onClick={() => posthog.capture('social_link_clicked', { platform: 'linkedin' })} target="_blank" rel="noreferrer" style={{ color: 'var(--text-main)', textDecoration: 'underline' }}>
           LinkedIn
         </a>
       </div>

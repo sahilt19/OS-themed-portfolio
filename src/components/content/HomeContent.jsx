@@ -1,4 +1,5 @@
 import React from 'react';
+import posthog from 'posthog-js';
 
 export default function HomeContent() {
   return (
@@ -30,6 +31,7 @@ export default function HomeContent() {
       <div style={{ marginTop: '32px', textAlign: 'center' }}>
         <a
           href="/resume.pdf"
+          onClick={() => posthog.capture('resume_opened', { location: 'home_window' })}
           target="_blank"
           rel="noopener noreferrer"
           style={{
